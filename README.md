@@ -13,8 +13,15 @@
 
 产物是**一个 HTML 文件**，零依赖、零构建产物、可直接静态托管。
 
-**在线地址**：https://daihr3.github.io/fanxin-jigongtai/
-（GitHub Pages，源为 `main` 分支的 `/docs` 目录；推送 `docs/index.html` 后约 1 分钟自动生效）
+**在线地址**
+
+| 平台 | 地址 | 说明 |
+|---|---|---|
+| Cloudflare Pages（主） | https://fanxin-jigongtai.pages.dev | 连 GitHub 自动部署，构建配置 None / 留空 / `docs` |
+| GitHub Pages（备） | https://daihr3.github.io/fanxin-jigongtai/ | 源 `main` / `/docs`，推送后约 1 分钟生效 |
+
+两个平台部署的是同一份 `docs/index.html`（GitHub Pages 实测与仓库 blob 逐字节一致；
+Cloudflare Pages 侧同样验证过 sha256 相同）。
 
 ---
 
@@ -67,7 +74,26 @@ node tools/make-test.js  # 额外生成 _test.html：?u=用户名&p=密码 直�
 - **不会覆盖别的模块**：保存时始终是「先拉整份 payload → 只改 workDays → 整份写回」，主站的客户 / 订单 / 仓库数据原样保留。
 - 想彻底隔离数据，需要另建云函数与数据表；当前实现选择「零迁移、账号互通」。
 
-## 四·补、部署到 GitHub Pages
+## 四·补、部署到 Cloudflare Pages（主）
+
+Cloudflare Dashboard → Workers & Pages → Create application → Pages → Connect to Git
+→ 选 `daihr3/fanxin-jigongtai`，然后：
+
+| 表单项 | 值 |
+|---|---|
+| Project name | `fanxin-jigongtai`（决定 `*.pages.dev` 子域） |
+| Production branch | `main` |
+| Framework preset | `None` |
+| Build command | **留空** |
+| Build output directory | `docs` |
+| Root directory | 留空 |
+| Environment variables | 不加 |
+
+`docs/_headers` 会被 Cloudflare 直接采用（HTML 不缓存 + 安全响应头），GitHub Pages 则会忽略该文件。
+
+⚠️ 接入 Git 时 GitHub 侧的 App 名是 **`cloudflare-workers-and-pages`**（旧的 `cloudflare-pages` 已 404）。
+
+## 四·补二、部署到 GitHub Pages（备）
 
 仓库已配置 Pages：`Settings → Pages → Source: Deploy from a branch → main /docs`。
 只要 `docs/index.html` 有更新，推上去就会自动重建，无需任何 CI。
