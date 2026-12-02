@@ -11,6 +11,9 @@
 
 产物是**一个 HTML 文件**，零依赖、零构建产物、可直接静态托管。
 
+**在线地址**：https://daihr3.github.io/fanxin-jigongtai/
+（GitHub Pages，源为 `main` 分支的 `/docs` 目录；推送 `docs/index.html` 后约 1 分钟自动生效）
+
 ---
 
 ## 一、目录
@@ -61,6 +64,17 @@ node tools/make-test.js  # 额外生成 _test.html：?u=用户名&p=密码 直�
 - **共用同一份数据**：本站在 `state.workDays` 里读写工作记录与财务，与主站完全同构 —— 在主站记的工，这里能看到；这里记的账，主站也有。
 - **不会覆盖别的模块**：保存时始终是「先拉整份 payload → 只改 workDays → 整份写回」，主站的客户 / 订单 / 仓库数据原样保留。
 - 想彻底隔离数据，需要另建云函数与数据表；当前实现选择「零迁移、账号互通」。
+
+## 四·补、部署到 GitHub Pages
+
+仓库已配置 Pages：`Settings → Pages → Source: Deploy from a branch → main /docs`。
+只要 `docs/index.html` 有更新，推上去就会自动重建，无需任何 CI。
+
+注意两点：
+
+1. 仓库必须 **public**（免费账号的 Pages 只支持公开仓库）。
+2. 国内网络访问 `github.io` 可能很慢甚至打不开（实测本机 curl 下载速度约 750 B/s，浏览器能打开但首屏要等十几秒）。
+   日常使用仍建议走 `www.fanxinkj.xyz`，Pages 更适合当备用/演示地址。
 
 ## 五、与主站的差异
 
