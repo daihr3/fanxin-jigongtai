@@ -78,6 +78,33 @@ node tools/make-test.js  # 额外生成 _test.html：?u=用户名&p=密码 直�
 2. 国内网络访问 `github.io` 可能很慢甚至打不开（实测本机 curl 下载速度约 750 B/s，浏览器能打开但首屏要等十几秒）。
    日常使用仍建议走 `www.fanxinkj.xyz`，Pages 更适合当备用/演示地址。
 
+## 四·补二、部署到 Cloudflare Pages（推荐）
+
+比 GitHub Pages 更合适：全球 CDN、支持自定义响应头（`docs/_headers`）、国内可达性通常更好。
+
+**方式 A：连接 Git（推荐，推代码即自动发布）**
+
+| 表单项 | 填什么 |
+|---|---|
+| Framework preset | `None` |
+| Build command | **留空**（没有构建步骤；留空 Pages 会直接发布输出目录） |
+| Build output directory | `docs` |
+| Root directory | 留空（或 `/`） |
+| Production branch | `main` |
+| 环境变量 | 不需要（不设 `NODE_VERSION`，也不用装依赖） |
+
+**方式 B：直接上传（不连 GitHub，一条命令）**
+
+```bash
+npx wrangler pages deploy docs --project-name=fanxin-jigongtai
+```
+
+**自定义域名**：Pages → 项目 → Custom domains → 添加子域（如 `jigong.fanxinkj.xyz`），
+按提示在 DNS 加一条 `CNAME` 指向 `<项目名>.pages.dev`，证书自动签发。
+
+⚠️ 注意：接口跨域由 `www.fanxinkj.xyz` 侧放行（`Access-Control-Allow-Origin: *`，含预检），
+所以换到 `*.pages.dev` 或任意自定义域名都能正常登录，无需改后端。
+
 ## 五、与主站的差异
 
 保留：登录注册、通知、工作记录全套、财务全套、后台全部核心页。
