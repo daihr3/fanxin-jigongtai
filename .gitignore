@@ -1,0 +1,14 @@
+# 项目内的 AI 工作记忆（本地私有，不发布）
+.workbuddy/
+
+# 构建/调试中间产物
+tools/_app.tmp.js
+tools/blocks.json
+tools/dropped-cases.txt
+tools/pruned-blocks.txt
+docs/_test.html
+
+# 系统与依赖
+node_modules/
+Thumbs.db
+.DS_Store

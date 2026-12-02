@@ -1,0 +1,11 @@
+{
+  "name": "fanxin-jigongtai",
+  "private": true,
+  "scripts": {
+    "build": "node tools/build.js ../个人工作台/opc-workbench.html docs/index.html",
+    "all": "node tools/build.js \"F:/电脑系统/803/个人工作台/opc-workbench.html\" docs/index.html && node tools/patch-text.js docs/index.html && node tools/prune.js docs/index.html && node tools/crlf.js docs/index.html && node tools/verify.js && node tools/check-workdays.js",
+    "verify": "node tools/verify.js",
+    "serve": "node tools/serve.js",
+    "test-page": "node tools/make-test.js"
+  }
+}
