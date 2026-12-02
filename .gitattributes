@@ -1,0 +1,2 @@
+# Cloudflare Pages 直接按字节读取 _headers，禁止 Git 做换行转换
+docs/_headers -text
