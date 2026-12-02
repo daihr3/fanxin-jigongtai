@@ -6,7 +6,7 @@ const raw = fs.readFileSync(SRC, "utf8");
 const L = raw.split(/\r?\n/);          // L[i-1] === 第 i 行
 const g = (a, b) => L.slice(a - 1, b).join("\n");
 
-const BRAND = "梵欣记工台";
+const BRAND = "OPC工作台";
 
 /* ---------- 1. head（1-1916）：改标题，去掉照搬的 PWA 图标路径 ---------- */
 let head = g(1, 1916);
@@ -18,11 +18,26 @@ head = head
   .replace('<title>工作小助手</title>', '<title>' + BRAND + ' · 打卡 · 工资 · 收支</title>')
   .replace('<meta name="theme-color" content="#070b18">', '<meta name="theme-color" content="#070b18">\n<meta name="description" content="' + BRAND + '：上班打卡、加班与请假记录、工资自动结算、收支记账，一个页面搞定。">');
 
+/* 备案相关样式：元素已整体移除，对应规则与法规注释一并删掉（不留死样式） */
+head = head.replace(/\n\/\* ===== 网站备案信息 =====[\s\S]*?\.gongan-beian a:focus-visible\{[^}]*\}\n/, "\n");
+head = head.replace(/\n\s*#siteFoot\{[^}]*\}/g, "");
+
+/* 视觉增强层：独立 <style>，不修改原样式表，出问题可整段摘除 */
+const POLISH = fs.readFileSync(require("path").join(__dirname, "polish.css"), "utf8");
+head = head.replace("</head>", '<style id="fx-polish">\n' + POLISH + '</style>\n</head>');
+
 /* ---------- 2. body 骨架（1917-1992）：只换品牌文案，去掉全局文件输入外的模块依赖 ---------- */
 let body = g(1917, 1992);
 body = body
   .replace(/一人公司台/g, BRAND)
-  .replace('<div class="auth-title" id="authTitle">个人工作台</div>', '<div class="auth-title" id="authTitle">' + BRAND + '</div>')
+  .replace('<div class="auth-title" id="authTitle">个人工作台</div>',
+    '<div class="auth-title" id="authTitle">' + BRAND + '</div>\n      <div class="auth-sub">打卡 · 工资 · 收支，一页记清楚</div>')
+  /* 品牌区：主名 + 一行小字说明（后台模式下副标题由 CSS 隐藏） */
+  .replace(/<span id="brandName">[^<]*<\/span>/, '<span class="brand-tx"><span id="brandName">' + BRAND + '</span><span class="brand-sub">打卡 · 工资 · 收支</span></span>')
+  .replace(/<span id="brandName2">[^<]*<\/span>/, '<span class="brand-tx"><span id="brandName2">' + BRAND + '</span><span class="brand-sub">打卡 · 工资 · 收支</span></span>')
+  /* 底部备案信息：按需求整块移除（主站页脚 + 登录页） */
+  .replace(/\s*<footer id="siteFoot"[\s\S]*?<\/footer>/, '')
+  .replace(/\s*<div class="auth-icp">[\s\S]*?<\/div>\s*<\/div>\s*(?=<\/div>\s*<\/div>)/, '')
   /* 顶栏只留「备份 / 导入 / 主题」：原站的 Excel 导出针对客户订单，本模块自带导出 */
   .replace(/<button class="tb-btn primary" data-action="export-excel"[\s\S]*?<\/button>\n/, '')
   .replace(/<button class="tb-btn" data-action="import-json"[\s\S]*?<\/button>\n/, '')
@@ -231,6 +246,17 @@ js = between(js, 'async function enterApp(){', '/* 主动载入示例数据', `a
   startWdAutoClock();
 }
 `, "enterApp");
+
+/* 3.6d 去掉与顶栏标题重复的空卡片（页签栏自己就是模块入口） */
+{
+  const from = `  return '<div class="card wd-head">'
+    + '<h2><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS.workdays + '</svg>工作记录</h2>'
+    + '</div>'
+    + tabBar`;
+  if (js.indexOf(from) < 0) throw new Error("找不到 wd-head 卡片");
+  js = js.replace(from, "  return tabBar");
+  if (js.indexOf("card wd-head") >= 0) throw new Error("wd-head 卡片未移除");
+}
 
 /* 3.7 后台进出：入口/出口都走这里 */
 js = js.replace('function exitAdminPanel(){ setAppMode("personal"); view="home"; render(); window.scrollTo(0,0); }',

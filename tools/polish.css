@@ -1,0 +1,139 @@
+/* ============================================================
+   OPC工作台 · 视觉增强层（增量覆盖，不改原样式表）
+   原则：
+   ① 只用 :root 变量，深/浅两套主题都自适应，不写死颜色；
+   ② 只做「层级、间距、状态反馈」的收敛，不改变任何布局结构；
+   ③ 不依赖任何 JS 行为，纯 CSS，出问题可整段摘掉。
+   ============================================================ */
+
+:root{
+  --radius:14px;
+  --ring:0 0 0 3px rgba(34,211,238,.20);
+  --card-bd:color-mix(in srgb,var(--glass-border) 88%,transparent);
+}
+:root[data-theme="light"]{ --ring:0 0 0 3px rgba(14,165,233,.18); }
+
+/* ---------- 全局：更稳的字距与滚动条 ---------- */
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:rgba(138,149,181,.35); border-radius:999px; border:2px solid transparent; background-clip:content-box; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(138,149,181,.55); background-clip:content-box; }
+
+/* ---------- 侧栏：品牌 + 当前项竖向指示 ---------- */
+#sidebar .brand, #drawer .brand{ padding-bottom:14px; letter-spacing:.2px; }
+.brand-tx{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.brand-tx #brandName, .brand-tx #brandName2{ font-size:16.5px; line-height:1.25; white-space:nowrap; }
+.brand-sub{ font-size:11px; font-weight:500; letter-spacing:.6px; color:var(--muted); text-shadow:none; }
+body.adm-on .brand-sub{ display:none; }
+
+.nav-item{ position:relative; transition:background .16s ease,color .16s ease; }
+.nav-item::before{
+  content:""; position:absolute; left:2px; top:50%; transform:translateY(-50%) scaleY(0);
+  width:3px; height:16px; border-radius:3px; background:var(--accent);
+  transition:transform .18s cubic-bezier(.4,0,.2,1);
+}
+.nav-item.active::before{ transform:translateY(-50%) scaleY(1); }
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(34,211,238,.16),rgba(34,211,238,.04));
+  box-shadow:none; padding-left:14px;
+}
+:root[data-theme="light"] .nav-item.active{ background:linear-gradient(90deg,rgba(14,165,233,.14),rgba(14,165,233,.03)); }
+
+/* ---------- 顶栏：标题与用户胶囊 ---------- */
+.topbar h1{ letter-spacing:.2px; }
+.userbar .u-ident{ border-radius:12px; padding:4px 10px 4px 4px; transition:background .16s ease; }
+.userbar .u-ident:hover{ background:var(--surface2); }
+.userbar .uav{ box-shadow:0 0 0 1px var(--glass-border) inset; }
+/* 顶栏按钮：默认只留描边，悬停才给底色 —— 避免一排浅色块把标题压下去 */
+.tb-btn{ border-radius:11px; background:transparent; border-color:var(--line);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease; }
+.tb-btn:hover{ background:var(--surface2); border-color:rgba(34,211,238,.45); }
+.tb-btn:active{ transform:translateY(1px); }
+
+/* ---------- 卡片：边框与内距收敛 ---------- */
+.card{ border-color:var(--card-bd); }
+.card > h2:first-child{ margin-top:0; }
+#view > .card:last-child{ margin-bottom:4px; }
+
+/* ---------- 页签：吸顶分段控件 ---------- */
+.wd-nav{
+  display:flex; flex-wrap:nowrap; gap:6px;
+  margin:0 0 14px; padding:6px;
+  background:var(--surface); border:1px solid var(--card-bd); border-radius:14px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+  overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+:root[data-theme="light"] .wd-nav{ box-shadow:0 6px 16px rgba(31,42,68,.06); }
+.wd-nav::-webkit-scrollbar{ display:none; }
+.wd-nav-i{
+  flex:0 0 auto; border:1px solid transparent; background:transparent;
+  border-radius:10px; padding:8px 13px; min-height:36px; font-weight:500;
+  transition:background .16s ease,color .16s ease,box-shadow .2s ease;
+}
+.wd-nav-i:hover{ background:var(--surface2); border-color:transparent; }
+.wd-nav-i.on{
+  background:var(--accent); color:#fff; border-color:transparent; font-weight:600;
+  box-shadow:0 4px 14px rgba(34,211,238,.28);
+}
+.wd-nav-i.on:hover{ filter:brightness(1.05); color:#fff; }
+.wd-nav-i.ghost{ color:var(--muted); }
+.wd-nav-i.ghost:hover{ color:var(--ink); }
+
+/* ---------- KPI：数字用等宽，标签更克制 ---------- */
+.kpi{ transition:border-color .16s ease,transform .16s ease; }
+.kpi:hover{ border-color:rgba(34,211,238,.28); }
+.kpi .v{ font-variant-numeric:tabular-nums; letter-spacing:-.2px; }
+.kpi .k{ letter-spacing:.3px; }
+
+/* ---------- 表格：表头更轻，行悬停 ---------- */
+table.responsive thead th{ font-weight:600; letter-spacing:.2px; }
+table.responsive tbody tr{ transition:background .14s ease; }
+table.responsive tbody tr:hover{ background:var(--surface2); }
+
+/* ---------- 按钮与 chip ---------- */
+.btn{ transition:transform .16s ease,box-shadow .2s ease,filter .2s ease; }
+.btn:active{ transform:translateY(1px); }
+.btn.ghost{ border:1px solid var(--card-bd); }
+.btn.ghost:hover{ background:var(--surface2); }
+.btn.mini{ min-height:32px; padding:6px 12px; border-radius:9px; font-size:13px; }
+.chip{ transition:border-color .16s ease,background .16s ease,color .16s ease; }
+.chip:hover{ background:var(--surface2); }
+input:focus-visible, select:focus-visible, textarea:focus-visible{ box-shadow:var(--ring); border-color:var(--cyan); }
+
+/* ---------- 登录页 ---------- */
+.auth-card{ max-width:432px; border-radius:20px; padding:26px 24px 22px; }
+.auth-title{ letter-spacing:.3px; }
+.auth-logo{ flex-wrap:wrap; row-gap:2px; }
+.auth-logo .auth-sub{ flex:1 0 100%; margin:6px 0 14px; }
+.auth-logo .lg{ box-shadow:0 6px 18px rgba(34,211,238,.25); }
+.auth-tabs{ border-radius:11px; }
+.auth-tab{ border-radius:9px; transition:background .16s ease,color .16s ease; }
+
+/* ---------- 空态与提示 ---------- */
+.empty{ line-height:1.8; }
+.sec-tip{ line-height:1.75; }
+
+/* ---------- 移动端：底部导航与页签 ---------- */
+@media (max-width:860px){
+  #bottomnav .bn-item{ border-radius:12px; transition:background .16s ease,color .16s ease; }
+  #bottomnav .bn-item.active{ color:var(--cyan); background:rgba(34,211,238,.12); }
+  .wd-nav{ margin-top:2px; border-radius:12px; }
+  .card{ padding:14px 14px; border-radius:13px; }
+  .kpi{ padding:10px 8px; }
+}
+
+/* ---------- 后台数据看板：窄宽下指标卡改为「图标在上」，避免标签被拆成两行 ---------- */
+.bt-card .bt-c-l{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bt-card .bt-c-n{ font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+@media (max-width:1200px){
+  .bt-card{ flex-direction:column; align-items:flex-start; gap:8px; padding:12px; }
+  .bt-card .bt-c-l{ white-space:normal; overflow:visible; }
+  .bt-card .ic{ width:32px; height:32px; border-radius:9px; }
+  .bt-card .ic svg{ width:16px; height:16px; }
+}
+/* 后台「状态一览」等键值行：值过长时省略，不撑破卡片 */
+.bt-kv > span:first-child{ flex:none; }
+.bt-kv > b, .bt-kv > span:last-child{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }

@@ -6,7 +6,7 @@ tools/_app.tmp.js
 tools/blocks.json
 tools/dropped-cases.txt
 tools/pruned-blocks.txt
-docs/_test.html
+docs/_*.html
 
 # 系统与依赖
 node_modules/

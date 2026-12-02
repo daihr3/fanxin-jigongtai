@@ -678,7 +678,9 @@ console.log("[§8] renderWorkDays 渲染");
   let h = "";
   try { h = W.renderWorkDays(); ok("渲染不抛错", true); }
   catch (e) { ok("渲染不抛错", false, e.message); h = ""; }
-  ok("含模块标题", h.indexOf("工作记录") >= 0);
+  /* 独立站点的模块标题由顶栏承担，页内不再重复一张「工作记录」卡片 —— 改为校验页签栏 */
+  ok("页签栏作为模块入口", h.indexOf('class="wd-nav"') >= 0 && h.indexOf('data-action="wd-goto"') >= 0
+    && h.indexOf('class="card wd-head"') < 0);
   ok("已移除「返回个人工作台」入口（改由顶部「切换工作区」退出）", h.indexOf('data-action="ws-exit-days"') < 0);
   ok("含月历容器", h.indexOf('class="wd-cal"') >= 0);
   eq("含 30 个日期格子", (h.match(/data-action="wd-toggle"/g) || []).length, 30);

@@ -16,7 +16,6 @@ const RULES = [
     '  login:loadAdminLoginLogs, logs:loadAdminLogs, data:loadAdminData, settings:loadAdminSettings\n};'
   ],
   /* 品牌与财务副标题：原站是多模块工作台，本站只管记工 + 收支 */
-  [">OPC 控制台", ">记工台控制台"],
   ['<span class="sub">独立于个人工作台收付款</span>', '<span class="sub">打卡工资与收支一体，账目留痕</span>'],
   /* 用户行里的「模块授权」管的是仓库 / 房屋 / 团队模块的开通，本站没有这些模块 → 去掉入口 */
   ['${isSuperAdminFe()?`<button class="btn mini" data-action="adm-user-mod" data-id="${u.uid}" data-name="${esc(u.username)}">模块授权</button>`:""}', '']

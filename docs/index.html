@@ -9,13 +9,13 @@
      系统浅色 + 应用深色（很常见）时状态栏被画成浅色，顶部出现一条与深色顶栏撞色的白条。
      这里给一个与应用默认主题（dark）一致的初值，登录后由 applyTheme() 按实际主题改写。 -->
 <meta name="theme-color" content="#070b18">
-<meta name="description" content="梵欣记工台：上班打卡、加班与请假记录、工资自动结算、收支记账，一个页面搞定。">
+<meta name="description" content="OPC工作台：上班打卡、加班与请假记录、工资自动结算、收支记账，一个页面搞定。">
 <!-- PWA：可安装到手机桌面，独立窗口运行（网页端行为完全不变） -->
 
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="梵欣记工台">
+<meta name="apple-mobile-web-app-title" content="OPC工作台">
 <!-- ⚠️ iOS 桌面图标（2026-10-07 修，第二次）：**只能有一条 apple-touch-icon，且必须指向根目录那个文件**。
      Apple 的三条硬规则（踩了就是「图标发虚 / 四角发黑 / 边缘一圈杂边」）：
        ① 尺寸 180×180 —— iOS 从这一张缩放出其它尺寸，用 192 会被非整数缩放 → 模糊。
@@ -35,7 +35,7 @@
    → 顶栏按钮被状态栏/灵动岛挡住点不到。打上标记类，CSS 里给保底留白（env 有效则用 env）。 */
 if (window.navigator.standalone === true) { document.documentElement.classList.add("ios-standalone"); }
 </script>
-<title>梵欣记工台 · 打卡 · 工资 · 收支</title>
+<title>OPC工作台 · 打卡 · 工资 · 收支</title>
 <style>
 :root{
   color-scheme:dark;
@@ -216,29 +216,6 @@ a{color:var(--cyan)}
 .nav-foot{font-size:12px;color:var(--muted);padding:8px 12px}
 
 #main{flex:1;min-width:0;display:flex;flex-direction:column}
-/* ===== 网站备案信息 =====
-   法规依据：《非经营性互联网信息服务备案管理办法》第十三条 —— 备案编号应放在主页底部中央位置，
-   并在备案编号下方链接工业和信息化部备案管理系统网址（https://beian.miit.gov.cn/）供公众查询核对；
-   未标注或未链接的，按第二十五条由通信管理局责令改正并处 5000 元以上 1 万元以下罚款。 */
-#siteFoot{flex:0 0 auto;text-align:center;padding:16px 20px 22px;margin-top:6px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.8}
-#siteFoot .icp-no{color:var(--muted)}
-#siteFoot a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
-#siteFoot a:hover,#siteFoot a:focus-visible{color:var(--cyan);border-bottom-color:var(--cyan)}
-/* 登录/注册浮层是站点首页（未登录时的第一屏），同样需要可核对的备案信息 */
-.auth-icp{margin-top:10px;text-align:center;font-size:12px;line-height:1.7;color:var(--muted)}
-.auth-icp a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line)}
-.auth-icp a:hover,.auth-icp a:focus-visible{color:var(--cyan);border-bottom-color:var(--cyan)}
-/* ===== 公安联网备案（苏公网安备 32072102010461 号）=====
-   法规依据：《计算机信息网络国际联网安全保护管理办法》第十四条 —— 接入单位和接入用户，
-   应当在网络开通之日起三十日内，到所在地公安机关办理备案手续，并在网站主页显著位置张贴备案号。
-   ⚠️ 公安备案的图标**只能用官方提供的这张**（beian.mps.gov.cn 下载的 ghs.png 警徽），
-      不得自行改色、拉伸或替换 —— 审核时按图核对，改了会被判不合规。
-   ⚠️ 官方 ghs.png 原始为 20×20；按原生尺寸 20px 呈现（不再放大到 36×40），
-      缩小后更清晰、也更省空间，适配高分屏不会糊。 */
-.gongan-beian{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:7px}
-.gongan-beian img{width:20px;height:20px;flex:none;display:block}
-.gongan-beian a{color:var(--muted);text-decoration:none;border-bottom:1px dotted var(--line);font-size:12px;line-height:1.6}
-.gongan-beian a:hover,.gongan-beian a:focus-visible{color:var(--cyan);border-bottom-color:var(--cyan)}
 /* ===== 模块到期提示弹窗（2026-10-13）=====
    ⚠️ 颜色/字体/字号**一律走白名单**（后端 normSettings 已过滤一遍，这里再做一次）：
       这些值会进内联 style，不校验就是 XSS 入口。前端这层是「纵深防御」，不是信任后端。 */
@@ -270,7 +247,6 @@ a{color:var(--cyan)}
 /* ≤860 时底部标签栏是固定悬浮的，页脚要给它留出高度，否则滚到底会被挡住 */
 @media(max-width:860px){
   /* 底栏实测占 --bnav-h + 约 20px 安全区/内边距，页脚要留够，否则最后一行会被压住 */
-  #siteFoot{padding-bottom:calc(var(--bnav-h) + 40px + max(0px, env(safe-area-inset-bottom)))}
 }
 .topbar{display:flex;align-items:center;gap:10px;padding:14px 20px;padding-top:calc(14px + max(0px, env(safe-area-inset-top)));padding-left:calc(20px + max(0px, env(safe-area-inset-left)));padding-right:calc(20px + max(0px, env(safe-area-inset-right)));background:var(--surface);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--glass-border);flex-wrap:wrap;position:sticky;top:0;z-index:30}
 .topbar h1{font-size:19px;margin:0;flex:0 0 auto;display:flex;align-items:center;gap:6px;min-width:0}
@@ -1914,13 +1890,154 @@ body.no-scroll{overflow:hidden}
 @keyframes bsPulse{0%,100%{opacity:.5}50%{opacity:.85}}
 @media(prefers-reduced-motion:reduce){.boot-skel .bs-l,.boot-skel .bs-c,.boot-skel .bs-b{animation:none;opacity:.7}}
 </style>
+<style id="fx-polish">
+/* ============================================================
+   OPC工作台 · 视觉增强层（增量覆盖，不改原样式表）
+   原则：
+   ① 只用 :root 变量，深/浅两套主题都自适应，不写死颜色；
+   ② 只做「层级、间距、状态反馈」的收敛，不改变任何布局结构；
+   ③ 不依赖任何 JS 行为，纯 CSS，出问题可整段摘掉。
+   ============================================================ */
+
+:root{
+  --radius:14px;
+  --ring:0 0 0 3px rgba(34,211,238,.20);
+  --card-bd:color-mix(in srgb,var(--glass-border) 88%,transparent);
+}
+:root[data-theme="light"]{ --ring:0 0 0 3px rgba(14,165,233,.18); }
+
+/* ---------- 全局：更稳的字距与滚动条 ---------- */
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:rgba(138,149,181,.35); border-radius:999px; border:2px solid transparent; background-clip:content-box; }
+::-webkit-scrollbar-thumb:hover{ background:rgba(138,149,181,.55); background-clip:content-box; }
+
+/* ---------- 侧栏：品牌 + 当前项竖向指示 ---------- */
+#sidebar .brand, #drawer .brand{ padding-bottom:14px; letter-spacing:.2px; }
+.brand-tx{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+.brand-tx #brandName, .brand-tx #brandName2{ font-size:16.5px; line-height:1.25; white-space:nowrap; }
+.brand-sub{ font-size:11px; font-weight:500; letter-spacing:.6px; color:var(--muted); text-shadow:none; }
+body.adm-on .brand-sub{ display:none; }
+
+.nav-item{ position:relative; transition:background .16s ease,color .16s ease; }
+.nav-item::before{
+  content:""; position:absolute; left:2px; top:50%; transform:translateY(-50%) scaleY(0);
+  width:3px; height:16px; border-radius:3px; background:var(--accent);
+  transition:transform .18s cubic-bezier(.4,0,.2,1);
+}
+.nav-item.active::before{ transform:translateY(-50%) scaleY(1); }
+.nav-item.active{
+  background:linear-gradient(90deg,rgba(34,211,238,.16),rgba(34,211,238,.04));
+  box-shadow:none; padding-left:14px;
+}
+:root[data-theme="light"] .nav-item.active{ background:linear-gradient(90deg,rgba(14,165,233,.14),rgba(14,165,233,.03)); }
+
+/* ---------- 顶栏：标题与用户胶囊 ---------- */
+.topbar h1{ letter-spacing:.2px; }
+.userbar .u-ident{ border-radius:12px; padding:4px 10px 4px 4px; transition:background .16s ease; }
+.userbar .u-ident:hover{ background:var(--surface2); }
+.userbar .uav{ box-shadow:0 0 0 1px var(--glass-border) inset; }
+/* 顶栏按钮：默认只留描边，悬停才给底色 —— 避免一排浅色块把标题压下去 */
+.tb-btn{ border-radius:11px; background:transparent; border-color:var(--line);
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .16s ease; }
+.tb-btn:hover{ background:var(--surface2); border-color:rgba(34,211,238,.45); }
+.tb-btn:active{ transform:translateY(1px); }
+
+/* ---------- 卡片：边框与内距收敛 ---------- */
+.card{ border-color:var(--card-bd); }
+.card > h2:first-child{ margin-top:0; }
+#view > .card:last-child{ margin-bottom:4px; }
+
+/* ---------- 页签：吸顶分段控件 ---------- */
+.wd-nav{
+  display:flex; flex-wrap:nowrap; gap:6px;
+  margin:0 0 14px; padding:6px;
+  background:var(--surface); border:1px solid var(--card-bd); border-radius:14px;
+  backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+  overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;
+}
+:root[data-theme="light"] .wd-nav{ box-shadow:0 6px 16px rgba(31,42,68,.06); }
+.wd-nav::-webkit-scrollbar{ display:none; }
+.wd-nav-i{
+  flex:0 0 auto; border:1px solid transparent; background:transparent;
+  border-radius:10px; padding:8px 13px; min-height:36px; font-weight:500;
+  transition:background .16s ease,color .16s ease,box-shadow .2s ease;
+}
+.wd-nav-i:hover{ background:var(--surface2); border-color:transparent; }
+.wd-nav-i.on{
+  background:var(--accent); color:#fff; border-color:transparent; font-weight:600;
+  box-shadow:0 4px 14px rgba(34,211,238,.28);
+}
+.wd-nav-i.on:hover{ filter:brightness(1.05); color:#fff; }
+.wd-nav-i.ghost{ color:var(--muted); }
+.wd-nav-i.ghost:hover{ color:var(--ink); }
+
+/* ---------- KPI：数字用等宽，标签更克制 ---------- */
+.kpi{ transition:border-color .16s ease,transform .16s ease; }
+.kpi:hover{ border-color:rgba(34,211,238,.28); }
+.kpi .v{ font-variant-numeric:tabular-nums; letter-spacing:-.2px; }
+.kpi .k{ letter-spacing:.3px; }
+
+/* ---------- 表格：表头更轻，行悬停 ---------- */
+table.responsive thead th{ font-weight:600; letter-spacing:.2px; }
+table.responsive tbody tr{ transition:background .14s ease; }
+table.responsive tbody tr:hover{ background:var(--surface2); }
+
+/* ---------- 按钮与 chip ---------- */
+.btn{ transition:transform .16s ease,box-shadow .2s ease,filter .2s ease; }
+.btn:active{ transform:translateY(1px); }
+.btn.ghost{ border:1px solid var(--card-bd); }
+.btn.ghost:hover{ background:var(--surface2); }
+.btn.mini{ min-height:32px; padding:6px 12px; border-radius:9px; font-size:13px; }
+.chip{ transition:border-color .16s ease,background .16s ease,color .16s ease; }
+.chip:hover{ background:var(--surface2); }
+input:focus-visible, select:focus-visible, textarea:focus-visible{ box-shadow:var(--ring); border-color:var(--cyan); }
+
+/* ---------- 登录页 ---------- */
+.auth-card{ max-width:432px; border-radius:20px; padding:26px 24px 22px; }
+.auth-title{ letter-spacing:.3px; }
+.auth-logo{ flex-wrap:wrap; row-gap:2px; }
+.auth-logo .auth-sub{ flex:1 0 100%; margin:6px 0 14px; }
+.auth-logo .lg{ box-shadow:0 6px 18px rgba(34,211,238,.25); }
+.auth-tabs{ border-radius:11px; }
+.auth-tab{ border-radius:9px; transition:background .16s ease,color .16s ease; }
+
+/* ---------- 空态与提示 ---------- */
+.empty{ line-height:1.8; }
+.sec-tip{ line-height:1.75; }
+
+/* ---------- 移动端：底部导航与页签 ---------- */
+@media (max-width:860px){
+  #bottomnav .bn-item{ border-radius:12px; transition:background .16s ease,color .16s ease; }
+  #bottomnav .bn-item.active{ color:var(--cyan); background:rgba(34,211,238,.12); }
+  .wd-nav{ margin-top:2px; border-radius:12px; }
+  .card{ padding:14px 14px; border-radius:13px; }
+  .kpi{ padding:10px 8px; }
+}
+
+/* ---------- 后台数据看板：窄宽下指标卡改为「图标在上」，避免标签被拆成两行 ---------- */
+.bt-card .bt-c-l{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.bt-card .bt-c-n{ font-variant-numeric:tabular-nums; letter-spacing:-.3px; }
+@media (max-width:1200px){
+  .bt-card{ flex-direction:column; align-items:flex-start; gap:8px; padding:12px; }
+  .bt-card .bt-c-l{ white-space:normal; overflow:visible; }
+  .bt-card .ic{ width:32px; height:32px; border-radius:9px; }
+  .bt-card .ic svg{ width:16px; height:16px; }
+}
+/* 后台「状态一览」等键值行：值过长时省略，不撑破卡片 */
+.bt-kv > span:first-child{ flex:none; }
+.bt-kv > b, .bt-kv > span:last-child{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:right; }
+</style>
 </head>
 <body>
 <div id="app">
   <aside id="sidebar">
     <div class="brand">
       <svg class="logo" viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#DCF4EA"/><rect x="9" y="9" width="14" height="4" rx="2" fill="#5FC9A6"/><rect x="9" y="16" width="14" height="3" rx="1.5" fill="#7FB8E8"/><rect x="9" y="21" width="9" height="3" rx="1.5" fill="#E8A33D"/></svg>
-      <span id="brandName">梵欣记工台</span>
+      <span class="brand-tx"><span id="brandName">OPC工作台</span><span class="brand-sub">打卡 · 工资 · 收支</span></span>
     </div>
     <div id="nav"></div>
     <div class="nav-spacer"></div>
@@ -1941,13 +2058,6 @@ body.no-scroll{overflow:hidden}
       <div class="userbar" id="userBar"></div>
     </div>
     <div id="view"><div class="boot-skel" aria-hidden="true"><div class="bs-l" style="width:36%;height:20px"></div><div class="bs-l" style="width:58%;height:12px;margin-top:10px"></div><div class="bs-g"><div class="bs-c"></div><div class="bs-c"></div><div class="bs-c"></div><div class="bs-c"></div></div><div class="bs-b"></div></div></div>
-    <footer id="siteFoot" aria-label="网站备案信息">
-      <div class="icp-no"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">工作小助手 ICP备案/许可证号：苏ICP备2026072780号-1</a></div>
-      <div class="gongan-beian">
-        
-        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32072102010461" target="_blank" rel="noopener noreferrer">苏公网安备32072102010461号</a>
-      </div>
-    </footer>
   </main>
 </div>
 
@@ -1957,7 +2067,7 @@ body.no-scroll{overflow:hidden}
 <aside id="drawer">
   <div class="brand">
     <svg class="logo" viewBox="0 0 32 32" fill="none"><rect x="3" y="3" width="26" height="26" rx="8" fill="#DCF4EA"/><rect x="9" y="9" width="14" height="4" rx="2" fill="#5FC9A6"/><rect x="9" y="16" width="14" height="3" rx="1.5" fill="#7FB8E8"/><rect x="9" y="21" width="9" height="3" rx="1.5" fill="#E8A33D"/></svg>
-    <span id="brandName2">梵欣记工台</span>
+    <span class="brand-tx"><span id="brandName2">OPC工作台</span><span class="brand-sub">打卡 · 工资 · 收支</span></span>
   </div>
   <nav id="drawerNav"></nav>
   <div class="nav-spacer"></div>
@@ -1966,21 +2076,15 @@ body.no-scroll{overflow:hidden}
   <div class="auth-card">
     <div class="auth-logo">
       <div class="lg"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><rect x="8" y="8" width="8" height="3" rx="1.5"/><rect x="8" y="14" width="6" height="2.4" rx="1.2"/></svg></div>
-      <div class="auth-title" id="authTitle">梵欣记工台</div>
+      <div class="auth-title" id="authTitle">OPC工作台</div>
+      <div class="auth-sub">打卡 · 工资 · 收支，一页记清楚</div>
     </div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tabLogin" type="button">登录</button>
       <button class="auth-tab" id="tabRegister" type="button">注册</button>
     </div>
     <div id="authForm"></div>
-    <div class="auth-msg" id="authMsg"></div>
-    <div class="auth-icp"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">工作小助手 ICP备案/许可证号：苏ICP备2026072780号-1</a>
-      <div class="gongan-beian" style="margin-top:6px">
-        
-        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=32072102010461" target="_blank" rel="noopener noreferrer">苏公网安备32072102010461号</a>
-      </div>
-    </div>
-  </div>
+    <div class="auth-msg" id="authMsg"></div></div>
 </div>
 <div id="modal"></div>
 <div id="printArea" aria-hidden="true"></div>
@@ -2938,8 +3042,8 @@ function renderNav(){
     }
     bnW.innerHTML=bnItems;
   }
-  document.getElementById("brandName").textContent="梵欣记工台";
-  const bn2w=document.getElementById("brandName2"); if(bn2w) bn2w.textContent="梵欣记工台";
+  document.getElementById("brandName").textContent="OPC工作台";
+  const bn2w=document.getElementById("brandName2"); if(bn2w) bn2w.textContent="OPC工作台";
   const cur=wdItems.find(function(x){return x.id===view;});
   document.getElementById("pageTitle").innerHTML=pageTitleHtml(cur?cur.icon:(view==="wdfin"?"coin":"workdays"),cur?cur.label:(view==="wdfin"?"财务":"工作记录"));
   renderUserBar();
@@ -3641,7 +3745,7 @@ function renderAdmin(){
   return `
   <div class="bt-wrap">
     <aside class="bt-side">
-      <div class="bt-brand"><span class="bt-logo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M21 13l-9 5-9-5"/></svg></span>记工台控制台
+      <div class="bt-brand"><span class="bt-logo"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M21 13l-9 5-9-5"/></svg></span>OPC 控制台
         <button class="bt-close" data-action="bt-close" aria-label="关闭菜单"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="bt-nav" id="admTabs" role="navigation" aria-label="管理菜单">
@@ -8735,10 +8839,7 @@ function renderWorkDays(){
   else if (wdTab === "all") body = secQuick + secStat + secCal + secDetail + secProj + secSalary + secRest;   // 守卫/快照专用：一次渲染全量区块
   else body = secQuick + secCal + secStat;       // 默认「快速打卡」页 = 今天打卡 + 月历 + 统计（首页一次看全）
 
-  return '<div class="card wd-head">'
-    + '<h2><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ICONS.workdays + '</svg>工作记录</h2>'
-    + '</div>'
-    + tabBar
+  return tabBar
     + body;
 }
 /* 功能快捷入口：页签切换（卡片 id → 页签 key）。未知 id 仍回退为平滑滚动，兼容老锚点。 */

@@ -81,8 +81,12 @@ ok("无外部 JS/CSS 依赖", !/<script src=|<link rel="stylesheet"/.test(html))
 ok("无残留本地调试代码", html.indexOf("__errs") < 0 && html.indexOf("LOGIN FAIL") < 0);
 
 /* ---------- 6. 品牌 ---------- */
-ok("标题为记工台", /<title>梵欣记工台/.test(html));
-ok("无「一人公司台」残留", html.indexOf("一人公司台") < 0);
+ok("标题为 OPC工作台", /<title>OPC工作台/.test(html));
+ok("无旧品牌残留", html.indexOf("一人公司台") < 0 && html.indexOf("梵欣记工台") < 0);
+/* 备案信息按需求整体移除：正文与登录页都不该再出现 */
+ok("已移除备案信息", html.indexOf("ICP备案") < 0 && html.indexOf("公网安备") < 0 && html.indexOf("siteFoot") < 0);
+/* 视觉增强层存在 */
+ok("含视觉增强样式层", html.indexOf('id="fx-polish"') >= 0);
 
 console.log("\n自检结果：" + (bad === 0 ? "全部通过" : bad + " 项失败") + "（PASS=" + pass + " FAIL=" + bad + "，"
   + kb.toFixed(1) + " KB）");
